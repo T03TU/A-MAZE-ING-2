@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+Wed Aug 10 13:09:07 NZST 2022:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.14.2.0 - (1828579): instance a816c00e-0182-854c-4f6e-000003a7ecf0 
+on database directory C:\Users\toetu\OneDrive - AUT University\Documents\A_MAZE_ING\A_MAZE_ING with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@659e0bfd 
+Loaded from file:/C:/Users/toetu/OneDrive%20-%20AUT%20University/Documents/A_MAZE_ING/lib/derby.jar
+java.vendor=Oracle Corporation
+java.runtime.version=17.0.2+8-LTS-86
+user.dir=C:\Users\toetu\OneDrive - AUT University\Documents\A_MAZE_ING
+os.name=Windows 11
+os.arch=amd64
+os.version=10.0
+derby.system.home=null
+Database Class Loader started - derby.database.classpath=''
