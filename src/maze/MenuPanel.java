@@ -1,56 +1,91 @@
 package maze;
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
-
 import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Font;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.GridBagLayout;
 import java.awt.event.ActionListener;
-import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
 /**
- *
- * @author Toetu Fatu Lafoai
+ * Main menu: one centered card with title, subtitle and Play/Quit buttons.
+ * A single card in a GridBagLayout wrapper (with explicit constraints) is
+ * used instead of stacking several components into one GridBagLayout, which
+ * placed them side-by-side and caused overlapping text.
  */
 public class MenuPanel extends JPanel {
+    private static final long serialVersionUID = 1L;
+
     private final JButton playButton;
     private final JButton quitButton;
-    private final ImageIcon gif;
-    private final JLabel animation;
-    MenuPanel(){
-        super();
-        setBackground(Color.BLACK);
-        playButton = new JButton(" Start ");
-        playButton.setFont(new Font("Algerian", Font.BOLD,30));
-        playButton.setBounds(100, 125, 300, 50);
-        playButton.setForeground(Color.yellow);
-        playButton.setBorder(BorderFactory.createLineBorder(Color.YELLOW));
-        playButton.setBackground(Color.BLACK);
-        quitButton = new JButton(" Quit ");
-        quitButton.setFont(new Font("Algerian", Font.BOLD,30));
-        quitButton.setBounds(100, 275, 300, 50);
-        quitButton.setForeground(Color.yellow);
-        quitButton.setBorder(BorderFactory.createLineBorder(Color.YELLOW));
-        quitButton.setBackground(Color.BLACK);
-        animation = new JLabel();
-        gif = new ImageIcon("./resources/giphy.gif");
-        animation.setIcon(gif);
-        this.setLayout(new BorderLayout());
-        animation.add(playButton);
-        animation.add(quitButton);
-        this.add(animation);
+
+    MenuPanel() {
+        super(new BorderLayout());
+        setBackground(UITheme.BG);
+
+        JPanel card = new JPanel();
+        card.setOpaque(true);
+        card.setBackground(UITheme.SURFACE);
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+        card.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(UITheme.BORDER, 1, true),
+                new EmptyBorder(36, 44, 36, 44)));
+        card.setPreferredSize(new Dimension(460, 360));
+
+        JLabel title = UITheme.centeredLabel("A MAZE ING", UITheme.FONT_TITLE, UITheme.TEXT);
+        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JLabel sub = UITheme.centeredSubtitleLabel("Navigate the maze. Reach the goal.");
+        sub.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        playButton = UITheme.primaryButton("Play");
+        quitButton = UITheme.secondaryButton("Quit");
+        playButton.setActionCommand(" Play ");
+        quitButton.setActionCommand(" Quit ");
+        Dimension btn = new Dimension(300, 56);
+        playButton.setPreferredSize(btn);
+        playButton.setMinimumSize(btn);
+        playButton.setMaximumSize(btn);
+        quitButton.setPreferredSize(btn);
+        quitButton.setMinimumSize(btn);
+        quitButton.setMaximumSize(btn);
+        playButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        quitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        card.add(title);
+        card.add(Box.createRigidArea(new Dimension(0, 10)));
+        card.add(sub);
+        card.add(Box.createRigidArea(new Dimension(0, 42)));
+        card.add(playButton);
+        card.add(Box.createRigidArea(new Dimension(0, 14)));
+        card.add(quitButton);
+
+        JPanel center = new JPanel(new GridBagLayout());
+        center.setOpaque(false);
+        center.add(card); // single component: no ambiguous GridBag placement
+
+        add(center, BorderLayout.CENTER);
     }
-    
-    public void addActionListener(ActionListener listener){
+
+    public void addActionListener(ActionListener listener) {
         playButton.addActionListener(listener);
         quitButton.addActionListener(listener);
+    }
+
+    public void removeActionListener(ActionListener listener) {
+        playButton.removeActionListener(listener);
+        quitButton.removeActionListener(listener);
+    }
+
+    public JButton getPlayButton() {
+        return playButton;
+    }
+
+    public JButton getQuitButton() {
+        return quitButton;
     }
 }

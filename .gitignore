@@ -1,0 +1,32 @@
+# --- Build output (NetBeans/Ant + javac) ---
+build/
+dist/
+out/
+bin/
+*.class
+
+# --- Derby embedded database (runtime data, recreated on launch) ---
+# The DB lives in the A_MAZE_ING/ folder (see Database.java / ResourcePaths).
+/A_MAZE_ING/
+derby.log
+*.log
+
+# --- IDE / editor files ---
+.nb-gradle/
+nbproject/private/
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# --- Local helper scripts (ad-hoc compile/run/test batches) ---
+/compile.bat
+/run.bat
+/test*.bat
+
+# --- OS noise ---
+Thumbs.db
+Desktop.ini
+.DS_Store

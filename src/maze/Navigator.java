@@ -1,14 +1,13 @@
 package maze;
 
 
-
 /**
- *
- * @author Toetu Fatu Lafoai
+ * Navigation actions a {@link Player} can take inside a maze.
+ * Each method returns {@code true} if the move succeeded.
  */
 public interface Navigator{
-    public Cell moveUp();
-    public Cell moveDown();
-    public Cell moveLeft();
-    public Cell moveRight();
+    boolean moveUp();
+    boolean moveDown();
+    boolean moveLeft();
+    boolean moveRight();
 }
